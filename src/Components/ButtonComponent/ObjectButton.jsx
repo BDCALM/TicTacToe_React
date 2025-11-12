@@ -5,21 +5,25 @@ import styles from './ObjectButton.module.css'; // Đổi tên cho ngắn
 
 // 1. Destructure đúng props: "object" và "onClick"
 //    (Bỏ "key" vì nó dùng cho React)
-function ObjectButton({ object, onClick }) {
+// Thêm prop 'isWinning' và 'object' đã có
+function ObjectButton({ object, onClick, isWinning }) {
     
-    const content = (object === 'X' || object === 'O') ? object : ' ';
-    // Logic class mới:
-    // 1. Luôn bắt đầu với CSS của class cơ sở
-    const classList = [styles.button]; 
+    const content = (object === 'X' || object === 'O') ? object : '';
+    
+    // Xây dựng class động
+    const classList = [styles.button]; // Class cơ sở
 
-    // 2. Thêm class đặc biệt (dành cho X hoặc O) nếu cần
     if (object === 'X') {
-        classList.push(styles['x-button']); // Hoặc styles.xButton
+        classList.push(styles['x-button']);
     } else if (object === 'O') {
         classList.push(styles['o-button']);
     }
 
-    // 3. Nối các class lại
+    // Yêu cầu #4: Thêm class 'winning' nếu isWinning là true
+    if (isWinning) {
+        classList.push(styles.winning);
+    }
+
     const finalClassName = classList.join(' ');
 
     return (
@@ -31,4 +35,5 @@ function ObjectButton({ object, onClick }) {
         </button>
     );
 }
+
 export default ObjectButton;

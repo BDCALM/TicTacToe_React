@@ -21,3 +21,9 @@
   border: 2px solid black; 
   font-size: 5rem;
 }
+
+/* Style cho ô chiến thắng */
+.winning {
+  background-color: #90ee90; 
+  border-color: #006400; 
+}
