@@ -1,0 +1,13 @@
+/* Áp dụng cho class "game-board" trong GameBoard.jsx */
+.game-board {
+  display: grid;
+  
+  /*Tạo lưới với kích thước động */
+ /* Đọc biến --grid-size từ prop 'style' */
+  grid-template-columns: repeat(var(--grid-size), 1fr);
+  grid-template-rows: repeat(var(--grid-size), 1fr);
+  
+  width: 100%; /* Tùy chỉnh kích thước */
+  height: 100%; /* Tùy chỉnh kích thước */
+  gap: 5px; /* Khoảng cách giữa các ô */
+}
